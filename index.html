@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiation à l'Outil Informatique - Ahmed Haithem BERKANE</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nightblue': '#0f2043',
+                        'brandorange': '#f26522',
+                        'lightgray': '#f8fafc',
+                    },
+                    fontFamily: {
+                        'sans-fr': ['Poppins', 'sans-serif'],
+                        'sans-ar': ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth transitions */
+        body { transition: all 0.3s ease; }
+        .lang-ar { display: none; }
+        html[dir="rtl"] .lang-ar { display: block; }
+        html[dir="rtl"] .lang-fr { display: none; }
+        html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        html[dir="ltr"] body { font-family: 'Poppins', sans-serif; }
+        
+        /* Custom timeline styles */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #cbd5e1;
+            left: 24px;
+        }
+        html[dir="rtl"] .timeline-item::before {
+            left: auto;
+            right: 24px;
+        }
+        
+        .hero-pattern {
+            background-image: radial-gradient(circle at top right, rgba(242, 101, 34, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(15, 32, 67, 0.1), transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-nightblue text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-laptop-code text-brandorange text-2xl"></i>
+                    <span class="font-bold text-lg tracking-wider lang-fr">FORMATION IT</span>
+                    <span class="font-bold text-lg tracking-wider lang-ar">تكوين في الإعلام الآلي</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleLang()" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="lang-btn-text">العربية</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-nightblue text-white py-20 relative overflow-hidden hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-brandorange/20 text-brandorange font-semibold text-sm mb-6 lang-fr">OFFRE DE FORMATION SPÉCIALISÉE</span>
+            <span class="inline-block py-1 px-3 rounded-full bg-brandorange/20 text-brandorange font-semibold text-sm mb-6 lang-ar">عرض تكوين متخصص</span>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight lang-fr">
+                Initiation à l'Outil Informatique <br> <span class="text-brandorange">& Bureautique</span>
+            </h1>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight lang-ar">
+                مدخل إلى الإعلام الآلي <br> <span class="text-brandorange">والمكتبيات</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 lang-fr">
+                Maîtriser Windows et la suite Microsoft Office (Word, Excel, PowerPoint) en 5 jours.
+            </p>
+            <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 lang-ar">
+                إتقان نظام ويندوز وحزمة مايكروسوفت أوفيس (وورد، إكسل، باوربوينت) في 5 أيام.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-medium">
+                <div class="bg-white/10 px-6 py-3 rounded-xl backdrop-blur-sm">
+                    <i class="fa-regular fa-clock text-brandorange mr-2 rtl:ml-2"></i> 
+                    <span class="lang-fr">30 Heures (5 Jours)</span>
+                    <span class="lang-ar">30 ساعة (5 أيام)</span>
+                </div>
+                <div class="bg-white/10 px-6 py-3 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-bullseye text-brandorange mr-2 rtl:ml-2"></i> 
+                    <span class="lang-fr">100% Pratique</span>
+                    <span class="lang-ar">100% تطبيقي</span>
+                </div>
+                <div class="bg-white/10 px-6 py-3 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-users text-brandorange mr-2 rtl:ml-2"></i> 
+                    <span class="lang-fr">Niveau: Débutants</span>
+                    <span class="lang-ar">المستوى: مبتدئين</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        
+        <!-- Left Column (Content) -->
+        <div class="lg:col-span-2 space-y-16">
+            
+            <!-- Objectifs Section -->
+            <section>
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-full bg-brandorange/20 flex items-center justify-center text-brandorange text-xl">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-nightblue lang-fr">Objectifs & Compétences</h2>
+                    <h2 class="text-3xl font-bold text-nightblue lang-ar">الأهداف والكفاءات المستهدفة</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Windows -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <i class="fa-brands fa-windows text-3xl text-blue-500 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2 lang-fr">Environnement & Windows</h3>
+                        <h3 class="text-xl font-bold mb-2 lang-ar">بيئة العمل وويندوز</h3>
+                        <p class="text-slate-600 lang-fr">Allumer, redémarrer, utiliser la souris/clavier. Créer des dossiers, classer ses documents et organiser son bureau.</p>
+                        <p class="text-slate-600 lang-ar">استخدام الفأرة ولوحة المفاتيح. إنشاء المجلدات، تصنيف المستندات، وتنظيم سطح المكتب.</p>
+                    </div>
+                    <!-- Word -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <i class="fa-solid fa-file-word text-3xl text-blue-700 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2 lang-fr">Traitement de Texte (Word)</h3>
+                        <h3 class="text-xl font-bold mb-2 lang-ar">معالجة النصوص (وورد)</h3>
+                        <p class="text-slate-600 lang-fr">Saisir, corriger et mettre en forme un texte. Insérer des tableaux, images, et gérer l'impression professionnelle.</p>
+                        <p class="text-slate-600 lang-ar">كتابة، تصحيح وتنسيق النصوص. إدراج الجداول والصور، وإدارة الطباعة الاحترافية.</p>
+                    </div>
+                    <!-- Excel -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <i class="fa-solid fa-file-excel text-3xl text-green-600 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2 lang-fr">Tableur (Excel)</h3>
+                        <h3 class="text-xl font-bold mb-2 lang-ar">الجداول الإلكترونية (إكسل)</h3>
+                        <p class="text-slate-600 lang-fr">Créer des tableaux, utiliser les formules de base (Somme, Moyenne) et générer des graphiques clairs.</p>
+                        <p class="text-slate-600 lang-ar">إنشاء الجداول، استخدام الدوال الأساسية (الجمع، المتوسط) وتوليد المخططات البيانية.</p>
+                    </div>
+                    <!-- PPT -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <i class="fa-solid fa-file-powerpoint text-3xl text-orange-600 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2 lang-fr">Présentation (PowerPoint)</h3>
+                        <h3 class="text-xl font-bold mb-2 lang-ar">العروض التقديمية (باوربوينت)</h3>
+                        <p class="text-slate-600 lang-fr">Concevoir des diapositives attractives pour animer une réunion ou présenter un projet avec succès.</p>
+                        <p class="text-slate-600 lang-ar">تصميم شرائح جذابة لتنشيط الاجتماعات أو تقديم المشاريع بنجاح.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Programme Section -->
+            <section>
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-full bg-brandorange/20 flex items-center justify-center text-brandorange text-xl">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-nightblue lang-fr">Programme (30 Heures)</h2>
+                    <h2 class="text-3xl font-bold text-nightblue lang-ar">البرنامج (30 ساعة)</h2>
+                </div>
+
+                <div class="relative timeline-item pb-8 pl-12 rtl:pl-0 rtl:pr-12">
+                    <div class="absolute w-6 h-6 bg-brandorange rounded-full border-4 border-white left-[-11px] rtl:left-auto rtl:right-[-11px] top-1 shadow"></div>
+                    <h3 class="text-xl font-bold text-nightblue lang-fr">JOUR 1 : Découverte du PC, Windows et Internet</h3>
+                    <h3 class="text-xl font-bold text-nightblue lang-ar">اليوم 1 : اكتشاف الحاسوب، ويندوز والإنترنت</h3>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Matin :</strong> Utilisation souris/clavier, Bureau Windows, Menu Démarrer.</p>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Après-midi :</strong> Gestion dossiers/fichiers. Navigation Internet et emails professionnels.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>الصباح :</strong> استخدام الفأرة/لوحة المفاتيح، سطح مكتب ويندوز، قائمة إبدأ.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>المساء :</strong> إدارة المجلدات/الملفات. تصفح الإنترنت وإرسال البريد الإلكتروني.</p>
+                </div>
+
+                <div class="relative timeline-item pb-8 pl-12 rtl:pl-0 rtl:pr-12">
+                    <div class="absolute w-6 h-6 bg-blue-500 rounded-full border-4 border-white left-[-11px] rtl:left-auto rtl:right-[-11px] top-1 shadow"></div>
+                    <h3 class="text-xl font-bold text-nightblue lang-fr">JOUR 2 : Microsoft Word (Le Traitement de Texte)</h3>
+                    <h3 class="text-xl font-bold text-nightblue lang-ar">اليوم 2 : مايكروسوفت وورد (معالجة النصوص)</h3>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Matin :</strong> Interface, saisie, modification police/couleur, alignements.</p>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Après-midi :</strong> Listes, tableaux, images, marges et impression.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>الصباح :</strong> الواجهة، الكتابة، تعديل الخط/اللون، والمحاذاة.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>المساء :</strong> القوائم، الجداول، الصور، الهوامش والطباعة.</p>
+                </div>
+
+                <div class="relative timeline-item pb-8 pl-12 rtl:pl-0 rtl:pr-12">
+                    <div class="absolute w-6 h-6 bg-green-500 rounded-full border-4 border-white left-[-11px] rtl:left-auto rtl:right-[-11px] top-1 shadow"></div>
+                    <h3 class="text-xl font-bold text-nightblue lang-fr">JOUR 3 : Microsoft Excel (Les Bases)</h3>
+                    <h3 class="text-xl font-bold text-nightblue lang-ar">اليوم 3 : مايكروسوفت إكسل (الأساسيات)</h3>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Matin :</strong> Concept lignes/colonnes/cellules. Créer un tableau avec bordures.</p>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Après-midi :</strong> Opérations simples, fonctions SOMME et MOYENNE.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>الصباح :</strong> مفهوم الصفوف/الأعمدة/الخلايا. إنشاء جدول ذو حدود.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>المساء :</strong> العمليات الحسابية البسيطة، دالتي المجموع والمتوسط.</p>
+                </div>
+
+                <div class="relative timeline-item pb-8 pl-12 rtl:pl-0 rtl:pr-12">
+                    <div class="absolute w-6 h-6 bg-green-700 rounded-full border-4 border-white left-[-11px] rtl:left-auto rtl:right-[-11px] top-1 shadow"></div>
+                    <h3 class="text-xl font-bold text-nightblue lang-fr">JOUR 4 : Microsoft Excel (Intermédiaire & Graphiques)</h3>
+                    <h3 class="text-xl font-bold text-nightblue lang-ar">اليوم 4 : مايكروسوفت إكسل (مستوى متوسط ومخططات)</h3>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Matin :</strong> Trier une liste et utiliser les filtres de données.</p>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Après-midi :</strong> Création de graphiques (Camemberts, Histogrammes), mise en page impression.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>الصباح :</strong> فرز القوائم واستخدام فلاتر البيانات.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>المساء :</strong> إنشاء المخططات البيانية وإعداد الصفحة للطباعة.</p>
+                </div>
+
+                <div class="relative pb-8 pl-12 rtl:pl-0 rtl:pr-12">
+                    <div class="absolute w-6 h-6 bg-orange-500 rounded-full border-4 border-white left-[-11px] rtl:left-auto rtl:right-[-11px] top-1 shadow z-10"></div>
+                    <div class="absolute top-0 bottom-0 w-2 left-6 rtl:left-auto rtl:right-6 bg-white z-0"></div> <!-- masks the line end -->
+                    <h3 class="text-xl font-bold text-nightblue lang-fr">JOUR 5 : PowerPoint & Projet de Synthèse</h3>
+                    <h3 class="text-xl font-bold text-nightblue lang-ar">اليوم 5 : باوربوينت ومشروع التخرج</h3>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Matin :</strong> Création de diapositives, textes, images, design et lancement diaporama.</p>
+                    <p class="mt-2 text-slate-600 lang-fr"><strong>Après-midi :</strong> Projet complet (Courrier Word + Facture Excel + Slide PPT). Remise attestations.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>الصباح :</strong> إنشاء الشرائح، إدراج النصوص والصور، وإطلاق العرض.</p>
+                    <p class="mt-2 text-slate-600 lang-ar"><strong>المساء :</strong> مشروع شامل (رسالة وورد + فاتورة إكسل + شريحة عرض). تسليم الشهادات.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Column (Sidebar) -->
+        <div class="space-y-8">
+            
+            <!-- Profil Formateur -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+                <div class="bg-nightblue p-6 text-center">
+                    <img src="https://ui-avatars.com/api/?name=Ahmed+Haithem&background=f26522&color=fff&size=128" alt="Ahmed Haithem" class="w-24 h-24 rounded-full mx-auto border-4 border-white shadow-md mb-4">
+                    <h3 class="text-white text-xl font-bold">Ahmed Haithem BERKANE</h3>
+                    <p class="text-brandorange text-sm font-semibold lang-fr">Consultant IT & CIP</p>
+                    <p class="text-brandorange text-sm font-semibold lang-ar">مستشار تكنولوجي ومكلف بالهندسة البيداغوجية</p>
+                </div>
+                <div class="p-6 space-y-4 text-sm text-slate-600">
+                    <p class="lang-fr"><i class="fa-solid fa-chalkboard-user text-brandorange w-6"></i> Expert Formateur International (+1000 formés).</p>
+                    <p class="lang-ar"><i class="fa-solid fa-chalkboard-user text-brandorange w-6 rtl:ml-2"></i> خبير دولي في التدريب (+1000 متدرب).</p>
+                    
+                    <p class="lang-fr"><i class="fa-solid fa-building text-brandorange w-6"></i> Ex-Directeur Projet / Responsable Programmes (Condor Academy).</p>
+                    <p class="lang-ar"><i class="fa-solid fa-building text-brandorange w-6 rtl:ml-2"></i> مدير مشاريع وبرامج تدريبية سابقاً.</p>
+                    
+                    <p class="lang-fr"><i class="fa-solid fa-code text-brandorange w-6"></i> Concepteur de solutions logicielles (Moufid BI, ASR PRO).</p>
+                    <p class="lang-ar"><i class="fa-solid fa-code text-brandorange w-6 rtl:ml-2"></i> مطور ومصمم حلول برمجية متقدمة.</p>
+                </div>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="bg-nightblue rounded-2xl p-6 text-center text-white shadow-lg">
+                <h3 class="text-lg font-bold mb-2 lang-fr">Organiser cette formation ?</h3>
+                <h3 class="text-lg font-bold mb-2 lang-ar">تنظيم هذه الدورة؟</h3>
+                <p class="text-sm text-slate-300 mb-6 lang-fr">Contactez-nous pour réserver vos dates.</p>
+                <p class="text-sm text-slate-300 mb-6 lang-ar">تواصل معنا لحجز التواريخ المناسبة لكم.</p>
+                
+                <a href="mailto:haithem-berkane@outlook.fr" class="block w-full bg-brandorange hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition mb-3">
+                    <i class="fa-solid fa-envelope mr-2 rtl:ml-2"></i> haithem-berkane@outlook.fr
+                </a>
+                <a href="tel:+213796302802" class="block w-full bg-white/10 hover:bg-white/20 text-white font-bold py-3 rounded-xl transition">
+                    <i class="fa-solid fa-phone mr-2 rtl:ml-2"></i> +213 796 30 28 02
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm border-t border-slate-800 mt-12">
+        <p class="lang-fr">&copy; 2026 Ahmed Haithem BERKANE. Tous droits réservés.</p>
+        <p class="lang-ar">&copy; 2026 أحمد هيثم بركان. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- JavaScript for Language Toggle -->
+    <script>
+        let currentLang = 'fr';
+        
+        function toggleLang() {
+            const htmlTag = document.documentElement;
+            const btnText = document.getElementById('lang-btn-text');
+            
+            if (currentLang === 'fr') {
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+                currentLang = 'ar';
+                btnText.textContent = 'Français';
+            } else {
+                htmlTag.setAttribute('lang', 'fr');
+                htmlTag.setAttribute('dir', 'ltr');
+                currentLang = 'fr';
+                btnText.textContent = 'العربية';
+            }
+        }
+    </script>
+</body>
+</html>
